@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.ai-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.ai-sidebar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.ai-main {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.ai-title {
+    margin-bottom: 5px;
+}
+
+.ai-subtitle {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.ai-chat-box {
+    margin-top: 20px;
+}
+
+.ai-message {
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+
+.ai-user {
+    background: #f0f4ff;
+    border-left: 4px solid #3b82f6;
+}
+
+.ai-answer {
+    background: #f8fafc;
+    border-left: 4px solid #10b981;
+}
+
+.ai-history-item {
+    padding: 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.ai-history-date {
+    font-size: 12px;
+    color: #777;
+}
+
+.ai-textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    resize: vertical;
+    font-size: 15px;
+}
+
+.ai-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ai-file {
+    margin-top: 12px;
+}
+
+.ai-tips {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #f9fafb;
+    color: #444;
+    line-height: 1.6;
+}
+
+@media(max-width: 800px) {
+    .ai-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="ai-layout">
+
+    <div class="ai-sidebar">
+<h3><img src="{% static 'admin/img/icons8-ai-48.png' %}" class="inline-icon" alt=""> Chat History</h3>
+
+<a class="btn" href="/ai/">New Chat</a>
+
+<a class="btn secondary"
+   href="/ai/history/clear/"
+   onclick="return confirm('Delete all AI chat history?');">
+    Clear All
+</a>
+
+<br><br>
+
+{% for h in history %}
+    <div class="ai-history-item">
+        <strong>{{ h.question|truncatechars:45 }}</strong>
+
+        <div class="ai-history-date">
+            {{ h.created_at|date:"d M Y h:i A" }}
+        </div>
+
+        <a class="btn danger"
+           href="/ai/chat/{{ h.id }}/delete/"
+           onclick="return confirm('Delete this chat?');">
+            Delete
+        </a>
+    </div>
+{% empty %}
+    <p>No previous chats.</p>
+{% endfor %}
+    </div>
+
+    <div class="ai-main">
+
+        <h1 class="ai-title"><img src="{% static 'admin/img/icons8-ai-48.png' %}" class="inline-icon" alt=""> ChitTrust AI Assistant</h1>
+
+        <p class="ai-subtitle">
+            Ask about chit safety, fraud risk, payment delay, organizer trust,
+            KYC, wallet, subscription, complaints or general questions.
+        </p>
+
+        <form method="post"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <textarea name="question"
+                      class="ai-textarea"
+                      placeholder="Ask anything..."
+                      required></textarea>
+
+            <div class="ai-file">
+                <label>Attach image or document optional</label>
+                <input type="file"
+                       name="ai_file"
+                       accept="image/*,.pdf,.txt,.doc,.docx,.xlsx">
+            </div>
+
+            <div class="ai-actions">
+                <button class="btn" type="submit">
+                    Ask AI
+                </button>
+
+                <a class="btn secondary" href="/dashboard/">
+                    Dashboard
+                </a>
+            </div>
+
+        </form>
+
+        <div class="ai-tips">
+            You can ask questions like how to avoid chit fraud, how to improve trust score,
+            what to do when a member delays payment, or how to check organizer safety.
+        </div>
+
+        {% if question %}
+            <div class="ai-chat-box">
+
+                <div class="ai-message ai-user">
+                    <strong>You</strong>
+                    <p>{{ question }}</p>
+                </div>
+
+                {% if answer %}
+                    <div class="ai-message ai-answer">
+                        <strong>AI Answer</strong>
+                        <p style="white-space:pre-line;">{{ answer }}</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

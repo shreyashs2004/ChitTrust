@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-pay-48.png' %}" class="inline-icon" alt=""> Withdraw Requests</h1>
+
+<table>
+
+    <tr>
+        <th>User</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for r in requests %}
+
+    <tr>
+        <td>
+            {{ r.profile.user.username }}
+        </td>
+
+        <td>
+            ₹{{ r.amount }}
+        </td>
+
+        <td>
+            {{ r.status }}
+        </td>
+
+        <td>
+            {{ r.created_at|date:"d M Y h:i A" }}
+        </td>
+
+        <td>
+            {% if r.status == 'PENDING' %}
+
+                <a class="btn"
+                   href="/withdraw/{{ r.id }}/approve/">
+                    Approve
+                </a>
+
+            {% else %}
+
+                Done
+
+            {% endif %}
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="5">
+            No withdraw requests found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

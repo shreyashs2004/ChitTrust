@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-winner-48.png' %}" class="inline-icon" alt=""> Winner History</h1>
+
+<table>
+
+    <tr>
+        <th>Winner</th>
+        <th>Chit</th>
+        <th>Month</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+
+    {% for w in winners %}
+
+    <tr>
+
+        <td>
+            {{ w.winner.user.username }}
+        </td>
+
+        <td>
+            {{ w.chit.title }}
+        </td>
+
+        <td>
+            {{ w.month }}
+        </td>
+
+        <td>
+            ₹{{ w.amount }}
+        </td>
+
+        <td>
+            {{ w.selected_at|date:"d M Y" }}
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="5">
+            No winners selected yet.
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

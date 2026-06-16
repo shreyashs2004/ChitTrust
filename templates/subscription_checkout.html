@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="subscription-buy-page">
+
+    <div class="buy-card">
+
+        <div class="buy-icon-wrap">
+            <img src="{% static 'admin/img/icons8-subscription-48.png' %}" alt="">
+        </div>
+
+        <h1>Buy Subscription</h1>
+
+        <h2>{{ plan.name }}</h2>
+
+        <div class="buy-price">
+            ₹{{ plan.price }}
+        </div>
+
+        <p class="buy-validity">
+            Valid for {{ plan.duration_days }} days
+        </p>
+
+        <div class="buy-features">
+            {{ plan.features|linebreaks }}
+        </div>
+
+        <button id="rzp-button" class="btn pay-btn">
+            Pay & Activate
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ order.amount }}",
+    "currency": "INR",
+    "name": "ChitTrust Pro",
+    "description": "{{ plan.name }} Subscription",
+    "order_id": "{{ order.id }}",
+
+    "handler": function (response) {
+        fetch("/subscriptions/verify/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(response)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === "success") {
+                window.location.href = "/dashboard/";
+            } else {
+                alert("Subscription payment failed");
+            }
+        });
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+
+{% endblock %}

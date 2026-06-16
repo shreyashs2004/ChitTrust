@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="profile-main-card">
+
+    {% if member.profile_photo %}
+        <img src="{{ member.profile_photo.url }}"
+             class="profile-avatar">
+    {% else %}
+        <div class="profile-avatar default-member-avatar">
+            {{ member.user.username|first|upper }}
+        </div>
+    {% endif %}
+
+    <h1>{{ member.user.username }}</h1>
+
+    <p><img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ member.location }}</p>
+    <p><img src="{% static 'admin/img/icons8-online-support-48.png' %}" class="inline-icon" alt=""> {{ member.phone }}</p>
+    <p><img src="{% static 'admin/img/icons8-score-48.png' %}" class="inline-icon" alt=""> Trust Score: {{ member.trust_score }}/100</p>
+
+    {% if member.verified %}
+        <p style="color:green;"><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Verified Member</p>
+    {% else %}
+        <p style="color:red;"><img src="{% static 'admin/img/icon-alert.svg' %}" class="inline-icon status-icon" alt=""> Not Verified</p>
+    {% endif %}
+
+    <div class="profile-actions">
+
+        {% if request.user == member.user %}
+            <a class="btn"
+               href="/profile/edit/">
+                <img src="{% static 'admin/img/icon-changelink.svg' %}" class="inline-icon" alt=""> Edit Profile
+            </a>
+        {% else %}
+            <a class="btn"
+               href="/chat/start/{{ member.id }}/">
+                <img src="{% static 'admin/img/icons8-ai-48.png' %}" class="inline-icon" alt=""> Chat
+            </a>
+
+            <a class="btn secondary"
+               href="tel:{{ member.phone }}">
+                <img src="{% static 'admin/img/icons8-online-support-48.png' %}" class="inline-icon" alt=""> Call
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

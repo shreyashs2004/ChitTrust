@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="box wide">
+
+<h1>{{ chit.title }}</h1>
+
+<p>
+    {{ chit.description }}
+</p>
+
+<hr>
+
+<h3>Organizer Information</h3>
+
+<p>
+    <strong>Sangha Name:</strong>
+
+    <a href="/organizer/{{ chit.organizer.id }}/">
+        {{ chit.organizer.sangha_name }}
+    </a>
+</p>
+
+<p>
+    <strong>Location:</strong>
+    {{ chit.location }}
+</p>
+
+<p>
+    <strong>Monthly Amount:</strong>
+    ₹{{ chit.monthly_amount }}
+</p>
+
+<p>
+    <strong>Required Documents:</strong>
+    {{ chit.required_docs }}
+</p>
+
+<p>
+    <strong>Trust Score:</strong>
+    {{ chit.organizer.trust_score }}/100
+</p>
+
+<p>
+    <strong>Rating:</strong>
+    <img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> {{ chit.organizer.rating }}/5
+</p>
+
+{% if chit.organizer.verified %}
+    <p>
+        <img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Verified Organizer
+    </p>
+{% else %}
+    <p>
+        <img src="{% static 'admin/img/icon-alert.svg' %}" class="inline-icon status-icon" alt=""> Not Verified
+    </p>
+{% endif %}
+
+<hr>
+
+{% if user.profile.role == 'MEMBER' %}
+
+    <a class="btn"
+       href="/chits/{{ chit.id }}/apply/">
+        Apply Now
+    </a>
+
+    <a class="btn secondary"
+       href="/rate/{{ chit.organizer.id }}/">
+        <img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> Rate Organizer
+    </a>
+
+    <a class="btn"
+       href="/pay/{{ chit.organizer.id }}/">
+        <img src="{% static 'admin/img/icons8-wallet-48.png' %}" class="inline-icon" alt=""> Pay Organizer
+    </a>
+
+    <a class="btn secondary"
+       href="/organizer/{{ chit.organizer.id }}/">
+        <img src="{% static 'admin/img/icons8-profile-48.png' %}" class="inline-icon" alt=""> View Organizer Profile
+    </a>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

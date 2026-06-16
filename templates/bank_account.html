@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-merchant-account-48.png' %}" class="inline-icon" alt=""> Bank / UPI Details</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <input type="text"
+           name="account_holder"
+           placeholder="Account Holder Name"
+           value="{{ account.account_holder }}">
+
+    <input type="text"
+           name="bank_name"
+           placeholder="Bank Name"
+           value="{{ account.bank_name }}">
+
+    <input type="text"
+           name="account_number"
+           placeholder="Account Number"
+           value="{{ account.account_number }}">
+
+    <input type="text"
+           name="ifsc"
+           placeholder="IFSC Code"
+           value="{{ account.ifsc }}">
+
+    <input type="text"
+           name="upi_id"
+           placeholder="UPI ID"
+           value="{{ account.upi_id }}">
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+{% endblock %}

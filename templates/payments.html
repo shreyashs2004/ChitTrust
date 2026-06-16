@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>Payments</h1>
+
+{% if user.profile.role == 'ORGANIZER' %}
+
+    <a class="btn"
+       href="/payments/create/">
+
+        Create Payment
+
+    </a>
+
+{% endif %}
+
+<table>
+
+    <tr>
+
+        <th>Chit</th>
+
+        <th>Member</th>
+
+        <th>Month</th>
+
+        <th>Amount</th>
+
+        <th>Status</th>
+
+        <th>Action</th>
+
+    </tr>
+
+    {% for p in payments %}
+
+    <tr>
+
+        <td>
+            {{ p.chit.title }}
+        </td>
+
+        <td>
+            {{ p.member.user.username }}
+        </td>
+
+        <td>
+            {{ p.month }}
+        </td>
+
+        <td>
+            ₹{{ p.amount }}
+        </td>
+
+        <td>
+
+            {% if p.status == 'VERIFIED' %}
+
+                <span style="color:green;">
+                    {{ p.status }}
+                </span>
+
+            {% elif p.status == 'PAID' %}
+
+                <span style="color:orange;">
+                    {{ p.status }}
+                </span>
+
+            {% else %}
+
+                {{ p.status }}
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            {% if user.profile == p.member and p.status == 'PENDING' %}
+
+                <a class="btn"
+                   href="/payments/{{ p.id }}/paid/">
+
+                    Mark Paid
+
+                </a>
+
+            {% endif %}
+
+            {% if user.profile == p.chit.organizer and p.status == 'PAID' %}
+
+                <a class="btn"
+                   href="/payments/{{ p.id }}/verify/">
+
+                    Verify
+
+                </a>
+
+            {% endif %}
+
+            <a class="btn secondary"
+               href="/payment/{{ p.id }}/receipt/">
+
+                <img src="{% static 'admin/img/icons8-receipt-48.png' %}" class="inline-icon" alt=""> Receipt
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="6">
+
+            No payments found.
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

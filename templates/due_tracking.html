@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icon-clock.svg' %}" class="inline-icon" alt=""> Due Tracking</h1>
+
+<h3>Month: {{ current_month }}</h3>
+
+<table>
+    <tr>
+        <th>Chit</th>
+        <th>Member</th>
+        <th>Amount</th>
+        <th>Status</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r.chit.title }}</td>
+        <td>{{ r.member.user.username }}</td>
+        <td>₹{{ r.amount }}</td>
+        <td>
+            {% if r.status == 'PAID' %}
+                <span style="color:green;">PAID</span>
+            {% else %}
+                <span style="color:red;">DUE</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No due records.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

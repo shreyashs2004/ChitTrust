@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="box wide">
+
+    <h1>
+        <img src="{% static 'admin/img/icons8-notification-48.png' %}" class="inline-icon" alt="">
+        Notifications
+    </h1>
+
+    {% if notifications %}
+
+        {% for n in notifications %}
+
+            <div class="card notification-card">
+                <h3>{{ n.title }}</h3>
+
+                <p>{{ n.message }}</p>
+
+                {% if n.created_at %}
+                    <small>{{ n.created_at|date:"d M Y, h:i A" }}</small>
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <p>No notifications yet.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

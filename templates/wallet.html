@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-wallet-48.png' %}" class="inline-icon" alt=""> My Wallet</h1>
+
+<div class="wallet-card">
+
+    <h2>
+        ₹{{ wallet.balance }}
+    </h2>
+
+    <p>
+        Current Balance
+    </p>
+
+</div>
+
+<div class="wallet-actions">
+
+   <a href="/wallet/add-money/" class="btn">
+    <span style="
+        font-size:26px;
+        font-weight:900;
+        color:#000;
+        margin-right:8px;
+    ">+</span>
+    Add Money
+</a>
+
+    <a href="/withdraw/"
+       class="btn secondary">
+
+        <img src="{% static 'admin/img/icons8-pay-48.png' %}" class="inline-icon" alt=""> Withdraw Request
+
+    </a>
+
+    <a href="/bank-account/"
+       class="btn">
+
+        <img src="{% static 'admin/img/icons8-merchant-account-48.png' %}" class="inline-icon" alt=""> Bank Details
+
+    </a>
+<a class="btn secondary" href="/wallet/statement/pdf/">
+    <img src="{% static 'admin/img/icons8-receipt-48.png' %}" class="inline-icon" alt=""> Wallet Statement PDF
+</a>
+</div>
+
+<h2>
+    Transaction History
+</h2>
+
+<table>
+
+    <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Note</th>
+    </tr>
+
+    {% for t in transactions %}
+
+    <tr>
+
+        <td>
+            {{ t.created_at|date:"d M Y h:i A" }}
+        </td>
+
+        <td>
+            {% if t.transaction_type == 'CREDIT' %}
+                <span style="color:green;">+ CREDIT</span>
+            {% else %}
+                <span style="color:red;">- DEBIT</span>
+            {% endif %}
+        </td>
+
+        <td>
+            ₹{{ t.amount }}
+        </td>
+
+        <td>
+            {{ t.note }}
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No transactions found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

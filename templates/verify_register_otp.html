@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Verify Email OTP</h1>
+
+<p>Email: {{ pending.email }}</p>
+<p>Phone: {{ pending.phone }}</p>
+
+{% if expired %}
+
+    <p style="color:red;">
+        OTP expired. Please resend OTP.
+    </p>
+
+    <a class="btn" href="/resend-register-otp/">
+        Resend OTP
+    </a>
+
+{% else %}
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>Email OTP</label>
+    <input type="text"
+           name="email_otp"
+           maxlength="6"
+           required>
+
+    <br><br>
+
+    <button type="submit" class="btn">
+        Verify & Create Account
+    </button>
+
+</form>
+
+<br>
+
+<p>
+    OTP valid for:
+    <b id="timer">60</b> seconds
+</p>
+
+<a id="resendLink"
+   href="/resend-register-otp/"
+   style="display:none;">
+    Resend OTP
+</a>
+
+<script>
+let timeLeft = 60;
+
+let timer = document.getElementById("timer");
+let resendLink = document.getElementById("resendLink");
+
+let countdown = setInterval(function(){
+
+    timeLeft--;
+
+    timer.innerText = timeLeft;
+
+    if(timeLeft <= 0){
+        clearInterval(countdown);
+        resendLink.style.display = "inline";
+    }
+
+}, 1000);
+</script>
+
+{% endif %}
+
+{% endblock %}

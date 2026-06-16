@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-share-48.png' %}" class="inline-icon" alt=""> Referral System</h1>
+
+<div class="card">
+    <h3>Your Referral Link</h3>
+
+    <input type="text"
+           value="{{ referral_link }}"
+           readonly
+           style="width:100%;padding:10px;">
+
+    <p>Invite friends and earn ₹50 for every successful referral.</p>
+</div>
+
+<h2>Referral History</h2>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Bonus</th>
+        <th>Date</th>
+    </tr>
+
+    {% for r in referrals %}
+    <tr>
+        <td>{{ r.referred_user.user.username }}</td>
+        <td>₹{{ r.bonus }}</td>
+        <td>{{ r.created_at|date:"d M Y h:i A" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No referrals yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

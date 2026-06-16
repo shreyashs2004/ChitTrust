@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>Organizer Dashboard</h1>
+
+<div class="card">
+    <h3><img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt=""> KYC Verification</h3>
+
+    {% if request.user.profile.verified %}
+        <p style="color:green;"><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Verified Account</p>
+    {% else %}
+        <p style="color:red;"><img src="{% static 'admin/img/icon-alert.svg' %}" class="inline-icon status-icon" alt=""> Not Verified</p>
+
+        <a href="/upload-kyc/" class="btn">
+            Upload KYC
+        </a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3><img src="{% static 'admin/img/icons8-subscription-48.png' %}" class="inline-icon" alt=""> Subscription</h3>
+
+    {% if request.user.profile.usersubscription.active %}
+        <p>
+            Active Till:
+            {{ request.user.profile.usersubscription.end_date|date:"d M Y h:i A" }}
+        </p>
+    {% else %}
+        <p style="color:red;">Subscription Expired</p>
+
+        <a href="/subscriptions/" class="btn">
+            Renew Now
+        </a>
+    {% endif %}
+</div>
+
+<div class="organizer-hero-card">
+
+    {% if user.profile.profile_photo %}
+        <img src="{{ user.profile.profile_photo.url }}"
+             class="organizer-hero-avatar">
+    {% else %}
+        <div class="organizer-hero-avatar default-member-avatar">
+            {{ user.username|first|upper }}
+        </div>
+    {% endif %}
+
+    <h2>
+       <center>
+         {{ user.profile.sangha_name|default:user.username }}
+       </center>
+
+        {% if user.profile.has_blue_tick %}
+            <img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt="">
+        {% endif %}
+    </h2>
+
+    <p><img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ user.profile.location }}</p>
+    <p><img src="{% static 'admin/img/icons8-score-48.png' %}" class="inline-icon" alt=""> Trust Score: {{ user.profile.trust_score }}/100</p>
+    <p><img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> Rating: {{ user.profile.rating }}/5</p>
+    <p><img src="{% static 'admin/img/icons8-profile-48.png' %}" class="inline-icon" alt=""> Members: {{ user.profile.total_members }}</p>
+
+    {% if chits.first %}
+        <p><img src="{% static 'admin/img/icons8-wallet-48.png' %}" class="inline-icon" alt=""> Monthly: ₹{{ chits.first.monthly_amount }}</p>
+
+        <center>
+            <a class="btn" href="/chits/{{ chits.first.id }}/">
+            View Chit
+        </a>
+
+        <a class="btn secondary" href="/chit/{{ chits.first.id }}/winner/">
+            <img src="{% static 'admin/img/icons8-winner-48.png' %}" class="inline-icon" alt=""> Select Winner
+        </a>
+        </center>
+    {% else %}
+        <p>No Chits Created Yet</p>
+
+        <a class="btn" href="/chits/create/">
+            Create First Chit
+        </a>
+    {% endif %}
+
+</div>
+
+<div class="cards">
+
+    <div>
+        <b>{{ p.trust_score }}</b>
+        <span>Trust Score</span>
+    </div>
+
+    <div>
+        <b>{{ chits.count }}</b>
+        <span>Total Chits</span>
+    </div>
+
+    <div>
+        <b>{{ apps.count }}</b>
+        <span>Applications</span>
+    </div>
+
+    <div>
+        <b>₹{{ total_earnings }}</b>
+        <span>Earnings</span>
+    </div>
+
+</div>
+
+<div class="dashboard-actions">
+
+    <a class="btn" href="/chits/create/">
+        <img src="{% static 'admin/img/tooltag-add.svg' %}" class="inline-icon" alt=""> Create Chit
+    </a>
+
+    <a class="btn secondary" href="/payments/create/">
+        <img src="{% static 'admin/img/icons8-payment-48.png' %}" class="inline-icon" alt=""> Add Payment
+    </a>
+
+    <a class="btn" href="/wallet/">
+        <img src="{% static 'admin/img/icons8-wallet-48.png' %}" class="inline-icon" alt=""> Wallet
+    </a>
+
+    <a class="btn secondary" href="/notifications/">
+        <img src="{% static 'admin/img/icons8-notification-48.png' %}" class="inline-icon" alt=""> Notifications
+    </a>
+
+    <a class="btn" href="/subscriptions/">
+        <img src="{% static 'admin/img/icons8-subscription-48.png' %}" class="inline-icon" alt=""> Subscription
+    </a>
+
+    <a class="btn secondary" href="/search/">
+        <img src="{% static 'admin/img/icons8-search-48.png' %}" class="inline-icon" alt=""> Search Organizers
+    </a>
+<br><br>
+    <a class="btn" href="/referrals/">
+        <img src="{% static 'admin/img/icons8-share-48.png' %}" class="inline-icon" alt=""> Referrals
+    </a>
+
+    <a class="btn secondary" href="/leaderboard/">
+        <img src="{% static 'admin/img/icons8-winner-48.png' %}" class="inline-icon" alt=""> Leaderboard
+    </a>
+
+    <a class="btn" href="/due-tracking/">
+        <img src="{% static 'admin/img/icon-clock.svg' %}" class="inline-icon" alt=""> Due Tracking
+    </a>
+    <a class="btn secondary" href="/monthly-report/pdf/">
+        <img src="{% static 'admin/img/icons8-receipt-48.png' %}" class="inline-icon" alt=""> Monthly Report PDF
+    </a>
+
+    <a class="btn" href="/upload-kyc/">
+        <img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt=""> KYC Verification
+    </a>
+
+</div>
+
+<h2>Your Chits</h2>
+
+<div class="grid">
+
+    {% for chit in chits %}
+
+        <div class="card">
+
+            <h3>{{ chit.title }}</h3>
+
+            <p><img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ chit.location }}</p>
+
+            <p>₹{{ chit.monthly_amount }}</p>
+
+            <a class="btn" href="/chits/{{ chit.id }}/">
+                View
+            </a>
+<br><br>
+            <a class="btn secondary" href="/chit/{{ chit.id }}/winner/">
+                <img src="{% static 'admin/img/icons8-winner-48.png' %}" class="inline-icon" alt=""> Select Winner
+            </a>
+<br><br>
+            <a class="btn secondary" href="/auto-winner/{{ chit.id }}/">
+                <img src="{% static 'admin/img/icons8-ai-48.png' %}" class="inline-icon" alt=""> Auto Winner
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No chits created.</p>
+
+    {% endfor %}
+
+</div>
+
+<h2>Verified Payments / Earnings</h2>
+
+<table>
+    <tr>
+        <th>Member</th>
+        <th>Chit</th>
+        <th>Month</th>
+        <th>Amount</th>
+        <th>Status</th>
+    </tr>
+
+    {% for pay in payments %}
+
+        {% if pay.status == 'VERIFIED' %}
+
+        <tr>
+            <td>{{ pay.member.user.username }}</td>
+            <td>{{ pay.chit.title }}</td>
+            <td>{{ pay.month }}</td>
+            <td>₹{{ pay.amount }}</td>
+            <td>{{ pay.status }}</td>
+        </tr>
+
+        {% endif %}
+
+    {% empty %}
+
+        <tr>
+            <td colspan="5">No verified payments.</td>
+        </tr>
+
+    {% endfor %}
+</table>
+
+<h2>Applications</h2>
+
+<table>
+    <tr>
+        <th>Member</th>
+        <th>Chit</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for a in apps %}
+
+    <tr>
+        <td>
+            <div class="table-user">
+
+                <a href="/member/{{ a.member.id }}/"
+                   class="table-user-link">
+
+                    {% if a.member.profile_photo %}
+                        <img src="{{ a.member.profile_photo.url }}"
+                             class="table-avatar">
+                    {% else %}
+                        <div class="table-avatar default-table-avatar">
+                            {{ a.member.user.username|first|upper }}
+                        </div>
+                    {% endif %}
+
+                </a>
+
+                <div class="table-user-info">
+                    <strong>{{ a.name }}</strong>
+                    <small>@{{ a.member.user.username }}</small>
+                    <small><img src="{% static 'admin/img/icons8-online-support-48.png' %}" class="inline-icon" alt=""> {{ a.phone }}</small>
+
+                    <a class="btn"
+                       href="/send-money/{{ a.member.id }}/">
+                        <img src="{% static 'admin/img/icons8-pay-48.png' %}" class="inline-icon" alt=""> Send Money
+                    </a>
+                </div>
+
+            </div>
+        </td>
+
+        <td>{{ a.chit.title }}</td>
+
+        <td>{{ a.status }}</td>
+
+        <td>
+            {% if a.status == 'PENDING' %}
+
+                <a class="btn" href="/applications/{{ a.id }}/accept/">
+                    Accept
+                </a>
+
+                <a class="btn secondary" href="/applications/{{ a.id }}/reject/">
+                    Reject
+                </a>
+
+            {% else %}
+
+                Done
+
+            {% endif %}
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No applications found.
+        </td>
+    </tr>
+
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-pay-48.png' %}" class="inline-icon" alt=""> Withdraw Request</h1>
+
+<div class="wallet-card">
+
+    <h3>
+        Enter Bank Account or UPI Details
+    </h3>
+
+</div>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <label>Amount</label>
+
+    <input type="text"
+       name="amount"
+       placeholder="Enter Amount"
+       required>
+
+    <label>Bank Name</label>
+
+    <input type="text"
+           name="bank_name"
+           placeholder="Enter Bank">
+
+    <label>Account Number</label>
+
+    <input type="text"
+           name="account_number"
+           placeholder="123456789012">
+
+    <label>IFSC Code</label>
+
+    <input type="text"
+           name="ifsc"
+           placeholder="SBIN0001234">
+
+    <label>UPI ID</label>
+
+    <input type="text"
+           name="upi_id"
+           placeholder="name@okaxis">
+
+    <button type="submit"
+            class="btn">
+
+        <img src="{% static 'admin/img/icons8-pay-48.png' %}" class="inline-icon" alt=""> Submit Withdraw Request
+
+    </button>
+
+</form>
+
+{% endblock %}

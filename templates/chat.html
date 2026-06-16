@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="chat-container">
+
+    <div class="chat-header">
+
+        <h2>
+            {{ room.member.user.username }}
+        </h2>
+
+        <small>
+            Last Seen:
+            {{ room.member.last_seen|date:"d M Y h:i A" }}
+        </small>
+
+    </div>
+
+    <div id="typing-status"></div>
+
+    <div class="chat-box">
+
+        {% for m in msgs %}
+
+            {% if m.sender == request.user.profile %}
+
+                <div class="msg-right">
+
+                    {% if m.file %}
+
+                        {% if '.jpg' in m.file.url or '.jpeg' in m.file.url or '.png' in m.file.url or '.gif' in m.file.url %}
+
+                            <img src="{{ m.file.url }}"
+                                 class="chat-image">
+
+                        {% else %}
+
+                            <a href="{{ m.file.url }}"
+                               target="_blank"
+                               class="chat-file">
+                                <img src="{% static 'admin/img/icon-addlink.svg' %}" class="inline-icon" alt=""> Open Attachment
+                            </a>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                    {% if m.message %}
+                        {{ m.message }}
+                    {% endif %}
+
+                    <br>
+
+                    <small>
+                        {{ m.created_at|date:"h:i A" }}
+
+                        {% if m.is_read %}
+                            ✓✓
+                        {% else %}
+                            ✓
+                        {% endif %}
+                    </small>
+
+                </div>
+
+            {% else %}
+
+                <div class="msg-left">
+
+                    {% if m.file %}
+
+                        {% if '.jpg' in m.file.url or '.jpeg' in m.file.url or '.png' in m.file.url or '.gif' in m.file.url %}
+
+                            <img src="{{ m.file.url }}"
+                                 class="chat-image">
+
+                        {% else %}
+
+                            <a href="{{ m.file.url }}"
+                               target="_blank"
+                               class="chat-file">
+                                <img src="{% static 'admin/img/icon-addlink.svg' %}" class="inline-icon" alt=""> Open Attachment
+                            </a>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                    {% if m.message %}
+                        {{ m.message }}
+                    {% endif %}
+
+                    <br>
+
+                    <small>
+                        {{ m.created_at|date:"h:i A" }}
+                    </small>
+
+                </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <p style="text-align:center;">
+                No messages yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <form method="post"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="chat-send">
+
+            <input type="file"
+                   name="attachment"
+                   accept="image/*,.pdf,.doc,.docx,.txt,.zip">
+
+            <input type="text"
+                   name="message"
+                   placeholder="Type message..."
+                   id="message-input">
+
+            <button type="submit">
+                Send
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const messageInput = document.getElementById('message-input');
+const typingStatus = document.getElementById('typing-status');
+
+if (messageInput) {
+
+    messageInput.addEventListener('input', function () {
+
+        typingStatus.innerHTML = ' Typing...';
+
+        clearTimeout(window.typingTimer);
+
+        window.typingTimer = setTimeout(function () {
+
+            typingStatus.innerHTML = '';
+
+        }, 1000);
+
+    });
+
+}
+
+const roomId = "{{ room.id }}";
+
+const socket = new WebSocket(
+    'ws://'
+    + window.location.host
+    + '/ws/chat/'
+    + roomId
+    + '/'
+);
+
+socket.onmessage = function(e){
+
+    location.reload();
+
+};
+
+socket.onclose = function(e){
+
+    console.log('Chat socket closed');
+
+};
+
+</script>
+
+{% endblock %}

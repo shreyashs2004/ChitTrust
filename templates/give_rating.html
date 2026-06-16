@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Rate Organizer</h1>
+
+<h3>
+    {{ organizer.user.username }}
+</h3>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Submit Rating
+    </button>
+
+</form>
+
+{% endblock %}

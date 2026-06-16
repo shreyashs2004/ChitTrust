@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-report-card-48.png' %}" class="inline-icon" alt=""> Admin Analytics Dashboard</h1>
+
+<div class="cards">
+
+    <div>
+        <b>{{ total_users }}</b>
+        <span>Total Users</span>
+    </div>
+
+    <div>
+        <b>{{ total_chits }}</b>
+        <span>Total Chits</span>
+    </div>
+
+    <div>
+        <b>₹{{ total_payments }}</b>
+        <span>Total Verified Payments</span>
+    </div>
+
+    <div>
+        <b>{{ total_winners }}</b>
+        <span>Total Winners</span>
+    </div>
+
+    <div>
+        <b>{{ total_complaints }}</b>
+        <span>Total Complaints</span>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="profile-main-card">
+
+    {% if organizer.profile_photo %}
+        <img src="{{ organizer.profile_photo.url }}"
+             class="profile-avatar">
+    {% else %}
+        <div class="profile-avatar default-member-avatar">
+            {{ organizer.user.username|first|upper }}
+        </div>
+    {% endif %}
+
+    <h1>
+        {{ organizer.sangha_name|default:organizer.user.username }}
+
+        {% if organizer.has_blue_tick %}
+            <img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt="">
+        {% endif %}
+    </h1>
+
+    <p>@{{ organizer.user.username }}</p>
+
+    <p><img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ organizer.location }}</p>
+    <p><img src="{% static 'admin/img/icons8-online-support-48.png' %}" class="inline-icon" alt=""> {{ organizer.phone }}</p>
+
+    <p><img src="{% static 'admin/img/icons8-score-48.png' %}" class="inline-icon" alt=""> Trust Score: {{ organizer.trust_score }}/100</p>
+    <p><img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> Rating: {{ organizer.rating }}/5</p>
+    <p><img src="{% static 'admin/img/icons8-profile-48.png' %}" class="inline-icon" alt=""> Members: {{ organizer.total_members }}</p>
+
+    {% if organizer.verified %}
+        <p style="color:green;"><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Verified Organizer</p>
+    {% else %}
+        <p style="color:red;"><img src="{% static 'admin/img/icon-alert.svg' %}" class="inline-icon status-icon" alt=""> Not Verified</p>
+    {% endif %}
+
+    <div class="profile-actions">
+
+        {% if request.user == organizer.user %}
+            <a class="btn"
+               href="/profile/edit/">
+                <img src="{% static 'admin/img/icon-changelink.svg' %}" class="inline-icon" alt=""> Edit Profile
+            </a>
+        {% else %}
+            <a class="btn"
+               href="/pay/{{ organizer.id }}/">
+                <img src="{% static 'admin/img/icons8-payment-48.png' %}" class="inline-icon" alt=""> Pay This Organizer
+            </a>
+
+            <a class="btn"
+               href="/chat/start/{{ organizer.id }}/">
+                <img src="{% static 'admin/img/icons8-ai-48.png' %}" class="inline-icon" alt=""> Chat
+            </a>
+
+            <a class="btn secondary"
+               href="tel:{{ organizer.phone }}">
+                <img src="{% static 'admin/img/icons8-online-support-48.png' %}" class="inline-icon" alt=""> Call
+            </a>
+
+            <a class="btn"
+               href="/rate/{{ organizer.id }}/">
+                <img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> Rate
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<h2>Reviews</h2>
+
+{% for r in ratings %}
+
+<div class="card">
+    <h3><img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> {{ r.stars }}/5</h3>
+    <p>{{ r.review }}</p>
+    <small>By {{ r.member.user.username }}</small>
+</div>
+
+{% empty %}
+
+<p>No reviews yet.</p>
+
+{% endfor %}
+
+{% endblock %}

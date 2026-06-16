@@ -1,0 +1,18 @@
+from django.contrib import admin
+from .models import *
+admin.site.register(Profile)
+admin.site.register(ChitGroup)
+admin.site.register(Application)
+admin.site.register(PaymentRecord)
+admin.site.register(Complaint)
+admin.site.register(Notification)
+admin.site.register(ChatRoom)
+admin.site.register(ChatMessage)
+admin.site.register(KYC)
+admin.site.register(Plan)
+admin.site.register(Subscription)
+admin.site.register(Wallet)
+admin.site.register(WalletTransaction)
+admin.site.register(PaymentMethod)
+admin.site.register(PaymentRequest)
+admin.site.register(Rating)

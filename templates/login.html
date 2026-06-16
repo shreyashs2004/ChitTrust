@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="box">
+
+    <h2>Login</h2>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn">
+            Login
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/forgot-password/">
+        <img src="{% static 'admin/img/icon-unknown.svg' %}" class="inline-icon" alt=""> Forgot Password?
+    </a>
+
+    <br><br>
+
+    <a href="/otp-login/">
+    Login With OTP
+    </a>
+
+    <p>
+
+        Demo:
+
+        member1/member123,
+
+        organizer1/organizer123,
+
+        admin/admin123
+
+    </p>
+
+</div>
+
+{% endblock %}

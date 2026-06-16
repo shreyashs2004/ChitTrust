@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>Payment Requests</h1>
+
+<table>
+
+    <tr>
+        <th>Member</th>
+        <th>Amount</th>
+        <th>Screenshot</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for p in requests %}
+
+    <tr>
+
+        <td>
+            {{ p.member.user.username }}
+        </td>
+
+        <td>
+            ₹{{ p.amount }}
+        </td>
+
+        <td>
+            {% if p.screenshot %}
+                <a href="{{ p.screenshot.url }}"
+                   target="_blank">
+                    View Proof
+                </a>
+            {% else %}
+                No Proof
+            {% endif %}
+        </td>
+
+        <td>
+            {% if p.status == 'APPROVED' %}
+                <span style="color:green;">APPROVED</span>
+            {% elif p.status == 'REJECTED' %}
+                <span style="color:red;">REJECTED</span>
+            {% elif p.status == 'DISPUTED' %}
+                <span style="color:orange;">DISPUTED</span>
+            {% else %}
+                <span style="color:blue;">PENDING</span>
+            {% endif %}
+        </td>
+
+        <td>
+
+            {% if p.status == 'PENDING' %}
+
+                <a class="btn"
+                   href="/payment-request/{{ p.id }}/approve/">
+                    <img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Approve
+                </a>
+
+                <a class="btn secondary"
+                   href="/payment-request/{{ p.id }}/reject/">
+                    <img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> Reject
+                </a>
+
+                <a class="btn warning"
+                   href="/payment-request/{{ p.id }}/dispute/">
+                    <img src="{% static 'admin/img/icon-alert.svg' %}" class="inline-icon status-icon" alt=""> Dispute
+                </a>
+
+            {% else %}
+
+                Done
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="5">
+            No payment requests
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

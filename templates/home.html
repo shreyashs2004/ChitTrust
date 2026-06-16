@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Safe Digital Chit Platform</h1>
+
+    <p>
+        Find trusted chit organizers, apply securely, track payments and avoid fraud.
+    </p>
+
+    <a class="btn" href="/register/">
+        Start Now
+    </a>
+
+    <a class="btn secondary" href="/chits/">
+        Explore Chits
+    </a>
+</section>
+
+<h2>Open Chits</h2>
+
+<div class="grid">
+
+    {% for c in chits %}
+
+        <div class="card chit-card">
+
+            {% if c.organizer.profile_photo %}
+                <img src="{{ c.organizer.profile_photo.url }}"
+                     class="chit-avatar">
+            {% else %}
+                <div class="chit-avatar default-avatar">
+                    {{ c.organizer.user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <h3>{{ c.title }}</h3>
+
+            <p>
+                <img src="{% static 'admin/img/icons8-profile-48.png' %}" class="inline-icon" alt=""> {{ c.organizer.sangha_name }}
+            </p>
+
+            <p>
+                <img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ c.location }}
+            </p>
+
+            <p>
+                ₹{{ c.monthly_amount }} / month
+            </p>
+
+            <p>
+                <img src="{% static 'admin/img/icons8-rating-48.png' %}" class="inline-icon" alt=""> {{ c.organizer.rating }}/5
+            </p>
+
+            <p>
+                <img src="{% static 'admin/img/icons8-score-48.png' %}" class="inline-icon" alt=""> Trust:
+                {{ c.organizer.trust_score }}/100
+            </p>
+
+            <a class="btn"
+               href="/chits/{{ c.id }}/">
+                View
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No chits available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

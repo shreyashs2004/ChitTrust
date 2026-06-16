@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-search-48.png' %}" class="inline-icon" alt=""> Search People</h1>
+
+<form method="get">
+
+    <input type="text"
+           name="q"
+           value="{{ q }}"
+           placeholder="Search name, chit name, location">
+
+    <button class="btn">
+        Search
+    </button>
+
+</form>
+
+<h2>Chit Organizers</h2>
+
+<div class="cards">
+
+    {% for o in organizers %}
+
+    <div class="card">
+
+        <h3>
+            {{ o.sangha_name|default:o.user.username }}
+
+            {% if o.has_blue_tick %}
+                <img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt="">
+            {% endif %}
+        </h3>
+
+        <p><img src="{% static 'admin/img/icons8-profile-48.png' %}" class="inline-icon" alt=""> {{ o.user.username }}</p>
+        <p><img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ o.location }}</p>
+        <p><img src="{% static 'admin/img/icons8-rating-48.png' %}"  width="24" height="24"alt="">{{ o.rating }}/5</p>
+        <p><img src="{% static 'admin/img/icons8-profile-48.png' %}" class="inline-icon" alt=""> Members: {{ o.total_members }}</p>
+
+        <a class="btn"
+           href="/organizer/{{ o.id }}/">
+            View
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <p>No organizers found.</p>
+
+    {% endfor %}
+
+</div>
+
+<h2>Normal People</h2>
+
+<div class="cards">
+
+    {% for m in members %}
+
+    <div class="card">
+
+        <h3>{{ m.user.username }}</h3>
+
+        <p><img src="{% static 'admin/img/icons8-location-48.png' %}" class="inline-icon" alt=""> {{ m.location }}</p>
+        <p><img src="{% static 'admin/img/icons8-online-support-48.png' %}" class="inline-icon" alt=""> {{ m.phone }}</p>
+
+        <a class="btn"
+           href="/member/{{ m.id }}/">
+            View
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <p>No members found.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

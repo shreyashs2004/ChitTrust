@@ -1,0 +1,177 @@
+
+.nav-link::before,
+.nav-icon-link::before,
+.sidebar-menu a::before,
+.sidebar-logout::before,
+.btn::before,
+.app-btn::before,
+.action-btn::before,
+button::before,
+input[type="submit"]::before{
+    display:none !important;
+    content:none !important;
+    background:none !important;
+}
+
+.sidebar-menu a{
+    background:#ffffff !important;
+    color:#111827 !important;
+    border:1px solid #e8edf5 !important;
+    box-shadow:0 8px 20px rgba(15,23,42,.045) !important;
+    transition:all .25s ease !important;
+}
+
+.sidebar-menu a:hover{
+    background:#5f259f !important;
+    color:#ffffff !important;
+    border-color:#5f259f !important;
+    transform:translateX(-4px) scale(1.02) !important;
+    box-shadow:0 14px 30px rgba(95,37,159,.25) !important;
+}
+
+.sidebar-menu a:hover img,
+.sidebar-menu a:hover .inline-icon,
+.sidebar-menu a:hover .side-icon{
+    filter:none !important;
+    opacity:1 !important;
+}
+
+
+.sidebar-logout{
+    background:linear-gradient(135deg,#ef4444,#f97316) !important;
+    color:#ffffff !important;
+    border:0 !important;
+}
+
+.sidebar-logout:hover{
+    background:linear-gradient(135deg,#dc2626,#ea580c) !important;
+    color:#ffffff !important;
+}
+
+
+.profile-photo-page img.member-avatar{
+    width:180px !important;
+    height:180px !important;
+    min-width:180px !important;
+    min-height:180px !important;
+    max-width:180px !important;
+    max-height:180px !important;
+    display:block !important;
+    object-fit:cover !important;
+    border-radius:50% !important;
+    margin:0 auto 20px auto !important;
+    border:4px solid #ffffff !important;
+    box-shadow:0 12px 32px rgba(15,23,42,.18) !important;
+}
+
+.profile-photo-page .member-avatar.default-member-avatar{
+    width:180px !important;
+    height:180px !important;
+    min-width:180px !important;
+    min-height:180px !important;
+    max-width:180px !important;
+    max-height:180px !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    border-radius:50% !important;
+    border:4px solid #ffffff !important;
+
+    background:linear-gradient(135deg,#10a37f,#0f766e) !important;
+    color:#ffffff !important;
+
+    font-size:90px !important;
+    font-weight:900 !important;
+    line-height:1 !important;
+    text-align:center !important;
+
+    padding:0 !important;
+    margin:0 auto 20px auto !important;
+    overflow:hidden !important;
+    box-shadow:0 12px 32px rgba(15,23,42,.18) !important;
+}
+
+.profile-photo-page .member-avatar.default-member-avatar::before,
+.profile-photo-page .member-avatar.default-member-avatar::after{
+    display:none !important;
+    content:none !important;
+}
+
+.profile-photo-page .avatar-letter{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    height:100% !important;
+    font-size:90px !important;
+    font-weight:900 !important;
+    line-height:1 !important;
+    color:#ffffff !important;
+    padding:0 !important;
+    margin:0 !important;
+    position:static !important;
+    transform:none !important;
+}
+
+
+.profile-photo-page .default-member-avatar{
+    text-indent:0 !important;
+    letter-spacing:0 !important;
+}
+
+.btn,
+.app-btn,
+.action-btn,
+button,
+input[type="submit"]{
+    background:linear-gradient(135deg,#5f259f,#10a37f) !important;
+    color:#ffffff !important;
+    border:0 !important;
+    border-radius:999px !important;
+    transition:all .25s ease !important;
+}
+
+.btn:hover,
+.app-btn:hover,
+.action-btn:hover,
+button:hover,
+input[type="submit"]:hover{
+    background:#5f259f !important;
+    color:#ffffff !important;
+    transform:translateY(-2px) scale(1.02) !important;
+    filter:none !important;
+}
+
+.secondary{
+    background:#374151 !important;
+}
+
+
+.box,
+.card,
+.panel,
+.dashboard-card,
+.profile-photo-page{
+    overflow:visible !important;
+}
+
+main{
+    overflow:visible !important;
+}
+
+
+.inline-icon,
+.menu-icon,
+.side-icon{
+    width:22px !important;
+    height:22px !important;
+    object-fit:contain !important;
+    vertical-align:middle !important;
+}
+
+.status-icon{
+    width:18px !important;
+    height:18px !important;
+}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="subscription-page">
+
+    <div class="subscription-hero">
+        <h1>
+            <img src="{% static 'admin/img/icons8-subscription-48.png' %}" class="inline-icon" alt="">
+            Subscription Plans
+        </h1>
+        <p>Choose a plan and unlock premium ChitTrust Pro features.</p>
+    </div>
+
+    <div class="subscription-grid">
+
+        {% for plan in plans %}
+
+        <div class="subscription-card">
+            <div class="plan-top">
+                <img src="{% static 'admin/img/icons8-subscription-48.png' %}" class="plan-icon" alt="">
+                <span class="plan-badge">Premium</span>
+            </div>
+
+            <h2>{{ plan.name }}</h2>
+
+            <div class="plan-price">
+                ₹{{ plan.price }}
+            </div>
+
+            <div class="plan-days">
+                {{ plan.duration_days }} days validity
+            </div>
+
+            <div class="plan-features">
+                {{ plan.features|linebreaks }}
+            </div>
+
+            <a class="btn plan-btn" href="/subscriptions/{{ plan.id }}/buy/">
+                Buy Plan
+            </a>
+        </div>
+
+        {% empty %}
+
+        <div class="subscription-empty">
+            No plans available.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

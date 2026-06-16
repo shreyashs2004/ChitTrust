@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-about-48.png' %}" class="side-icon" alt="">About ChitTrust Pro</h1>
+
+<div class="card">
+    <h2>What is ChitTrust Pro?</h2>
+    <p>
+        ChitTrust Pro is a secure digital chit fund management platform
+        for members and chit organizers.
+    </p>
+</div>
+
+<div class="card">
+    <h2>How It Works</h2>
+    <p>1. User registers with Email OTP verification.</p>
+    <p>2. Member can apply for available chit groups.</p>
+    <p>3. Organizer accepts or rejects applications.</p>
+    <p>4. Member pays using wallet.</p>
+    <p>5. Organizer verifies payments.</p>
+    <p>6. Wallet, transaction history, notifications and reports update automatically.</p>
+</div>
+
+<div class="card">
+    <h2>Main Features</h2>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Member and Organizer Dashboard</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Wallet System</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Payment Approval Flow</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Transaction History</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> KYC Verification</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Subscription Plans</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Referral Bonus</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Leaderboard</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Due Tracking</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Monthly Report PDF</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Notifications</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Chat System</p>
+    <p><img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Auto Winner Selection</p>
+</div>
+
+<div class="card">
+    <h2>Problems Solved</h2>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> Manual chit record maintenance</p>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> Fake members and organizers</p>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> Payment confusion</p>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> No transaction proof</p>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> No trust score system</p>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> No digital wallet tracking</p>
+    <p><img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> No proper member verification</p>
+</div>
+
+<div class="card">
+    <h2>Why This Project is Useful</h2>
+    <p>
+        This project helps chit organizers manage members, payments,
+        wallet balance, subscriptions, KYC, reports and communication
+        in one place.
+    </p>
+</div>
+
+<a class="btn" href="/dashboard/">
+    Back to Dashboard
+</a>
+
+{% endblock %}

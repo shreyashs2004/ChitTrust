@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-winner-48.png' %}" class="inline-icon" alt=""> Leaderboard</h1>
+
+<h2>Top Organizers</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Rating</th>
+        <th>Members</th>
+        <th>Trust</th>
+    </tr>
+
+    {% for o in top_organizers %}
+    <tr>
+        <td>
+            {{ o.user.username }}
+            {% if o.has_blue_tick %} <img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt=""> {% endif %}
+        </td>
+        <td>{{ o.rating }}</td>
+        <td>{{ o.total_members }}</td>
+        <td>{{ o.trust_score }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No organizers.</td></tr>
+    {% endfor %}
+</table>
+
+<h2>Most Trusted Members</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Trust Score</th>
+    </tr>
+
+    {% for m in top_members %}
+    <tr>
+        <td>{{ m.user.username }}</td>
+        <td>{{ m.trust_score }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">No members.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<a href="/admin-kyc/" class="btn">
+    <img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt="">
+    KYC Requests
+</a>
+
+<div class="cards">
+
+    <div>
+        <h1>{{ total_members }}</h1>
+        <span>Total Members</span>
+    </div>
+
+    <div>
+        <h1>{{ total_organizers }}</h1>
+        <span>Total Organizers</span>
+    </div>
+
+    <div>
+        <h1>{{ total_chits }}</h1>
+        <span>Total Chits</span>
+    </div>
+
+    <div>
+        <h1>₹{{ total_revenue }}</h1>
+        <span>Total Revenue</span>
+    </div>
+
+    <div>
+        <h1>₹{{ total_subscription_revenue }}</h1>
+        <span>Subscription Revenue</span>
+    </div>
+
+    <div>
+        <h1>₹{{ total_wallet_balance }}</h1>
+        <span>Total Wallet Balance</span>
+    </div>
+
+    <div>
+        <h1>{{ total_withdraw_requests }}</h1>
+        <span>Withdraw Requests</span>
+    </div>
+
+</div>
+
+<h2>Latest Subscription Payments</h2>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Plan</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+
+    {% for sp in latest_subscription_payments %}
+    <tr>
+        <td>{{ sp.profile.user.username }}</td>
+        <td>{{ sp.plan.name }}</td>
+        <td>₹{{ sp.amount }}</td>
+        <td>{{ sp.created_at|date:"d M Y h:i A" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No subscription payments found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Latest Payments</h2>
+
+<table>
+    <tr>
+        <th>Member</th>
+        <th>Chit</th>
+        <th>Amount</th>
+        <th>Status</th>
+    </tr>
+
+    {% for p in latest_payments %}
+    <tr>
+        <td>{{ p.member.user.username }}</td>
+        <td>{{ p.chit.title }}</td>
+        <td>₹{{ p.amount }}</td>
+        <td>{{ p.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No payments found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Latest Registrations</h2>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Role</th>
+        <th>Phone</th>
+        <th>Date</th>
+    </tr>
+
+    {% for u in latest_users %}
+    <tr>
+        <td>{{ u.user.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>{{ u.phone }}</td>
+        <td>{{ u.created_at|date:"d M Y h:i A" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No users found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-payment-48.png' %}" class="inline-icon" alt=""> Pay Organizer</h1>
+
+<div class="card">
+
+    <h3>{{ organizer.user.username }}</h3>
+
+    <p>
+        Your Balance:
+        ₹{{ wallet.balance }}
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Amount</label>
+
+        <input type="number"
+               name="amount"
+               step="0.01"
+               min="1"
+               placeholder="Enter amount"
+               required>
+
+        <br><br>
+
+        <label>Payment Screenshot</label>
+
+        <input type="file"
+               name="screenshot"
+               accept="image/*">
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            Pay
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

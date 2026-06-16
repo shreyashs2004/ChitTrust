@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1><img src="{% static 'admin/img/icons8-instagram-verification-badge-48.png' %}" class="inline-icon" alt=""> KYC Requests</h1>
+
+<table>
+
+    <tr>
+        <th>User</th>
+        <th>Role</th>
+        <th>Aadhaar</th>
+        <th>PAN</th>
+        <th>Selfie</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for k in kycs %}
+
+    <tr>
+
+        <td>{{ k.profile.user.username }}</td>
+
+        <td>{{ k.profile.role }}</td>
+
+        <td>
+            <a href="{{ k.aadhaar_image.url }}" target="_blank">
+                View Aadhaar
+            </a>
+        </td>
+
+        <td>
+            <a href="{{ k.pan_image.url }}" target="_blank">
+                View PAN
+            </a>
+        </td>
+
+        <td>
+            <a href="{{ k.selfie_image.url }}" target="_blank">
+                View Selfie
+            </a>
+        </td>
+
+        <td>
+            {% if k.status == 'APPROVED' %}
+                <span style="color:green;">APPROVED</span>
+            {% elif k.status == 'REJECTED' %}
+                <span style="color:red;">REJECTED</span>
+            {% else %}
+                <span style="color:orange;">PENDING</span>
+            {% endif %}
+        </td>
+
+        <td>
+            <a class="btn"
+               href="/kyc/{{ k.id }}/approve/">
+                <img src="{% static 'admin/img/icon-yes.svg' %}" class="inline-icon status-icon" alt=""> Approve
+            </a>
+
+            <a class="btn secondary"
+               href="/kyc/{{ k.id }}/reject/">
+                <img src="{% static 'admin/img/icon-no.svg' %}" class="inline-icon status-icon" alt=""> Reject
+            </a>
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">
+            No KYC requests found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
